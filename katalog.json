@@ -25,7 +25,12 @@
       "description": "Čistě černý OLED vzhled — šetří baterii a v noci nesvítí. Ve světlém režimu čistě bílý s grafitovým písmem.",
       "author": "Paluba",
       "version": "1.0.0",
-      "nahled": ["#000000", "#0a0a0a", "#f0a050", "#f2f2f2"],
+      "nahled": [
+        "#000000",
+        "#0a0a0a",
+        "#f0a050",
+        "#f2f2f2"
+      ],
       "path": "motivy/pulnoc"
     },
     {
@@ -34,7 +39,12 @@
       "description": "Tmavě zelený les s mechovým akcentem, ve světlém režimu světlá šalvěj.",
       "author": "Paluba",
       "version": "1.0.0",
-      "nahled": ["#0f1a14", "#16241c", "#8fc46a", "#e4efe6"],
+      "nahled": [
+        "#0f1a14",
+        "#16241c",
+        "#8fc46a",
+        "#e4efe6"
+      ],
       "path": "motivy/les"
     },
     {
@@ -43,8 +53,27 @@
       "description": "Vzhled a rozložení jako claude.ai: panel na celou výšku s názvem nahoře, chat bez bublin u odpovědí patkovým písmem, pole na psaní uprostřed a terakotový akcent. Neutrální šedá ve tmě, bílá ve dne.",
       "author": "Paluba",
       "version": "1.0.1",
-      "nahled": ["#191919", "#1f1f1f", "#d97757", "#ffffff"],
+      "nahled": [
+        "#191919",
+        "#1f1f1f",
+        "#d97757",
+        "#ffffff"
+      ],
       "path": "motivy/claude"
+    },
+    {
+      "id": "format",
+      "name": "Format",
+      "description": "Vzhled jako FormAT (open-source náhrada Claude Desktopu): téměř černá plocha, oranžový akcent, panel s ohraničeným hledáním, chat bez bublin bezpatkovým písmem s vysokým řádkováním a pole na psaní s tenkým rámečkem. Ve dne bílá s teplou šedou.",
+      "author": "Aladin (podle FormAT, Apache-2.0)",
+      "version": "1.0.0",
+      "nahled": [
+        "#111111",
+        "#17151b",
+        "#f97316",
+        "#f7f7f7"
+      ],
+      "path": "motivy/format"
     }
   ]
 }

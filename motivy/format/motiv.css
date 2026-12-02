@@ -1,0 +1,147 @@
+/* Format — rozložení a písmo jako FormAT (open-source náhrada Claude Desktopu,
+   Apache-2.0, github.com/nodemode-dev/formAT). Změřeno z jeho tokenů a screenshotu:
+   zaoblení 4 / 6 / 8 / 10 / 12 px, panel s ohraničeným hledáním, položky 36 px,
+   odpověď bez bubliny bezpatkovým písmem s řádkováním ~1,9, pole na psaní s tenkým
+   rámečkem a oranžovým „Allow all“. Barvy jsou v motiv.json. Kód FormATu se
+   nepřebírá, jen vzhled. */
+:root {
+  --sidebar-w: 280px;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --format-lista: 52px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif;
+  --format-hover: color-mix(in srgb, var(--fg-bright) 6%, transparent);
+  --format-on: var(--card-hover);
+  --format-prsten: color-mix(in srgb, var(--fg-bright) 14%, transparent);
+}
+html, body { font-family: var(--font-sans); }
+
+/* ── postranní panel ──────────────────────────────────────────────────────── */
+.side-nav { padding: 8px 10px 4px; gap: 2px; }
+.nav-item {
+  height: 36px; padding: 0 10px; gap: 12px; border-radius: 10px;
+  font-size: 15px; font-weight: 400; color: var(--fg-bright);
+}
+.nav-item:hover { background: var(--format-hover); }
+.nav-item.on { background: var(--format-on); }
+.nav-ico, .nav-item.on .nav-ico { color: var(--dim); }
+.nav-new { color: var(--fg-bright); font-weight: 400; }
+html .nav-plus, html .nav-item:hover .nav-plus, html .nav-item.on .nav-plus { background: none; color: var(--fg-bright); }
+.nav-plus { width: 20px; height: 20px; }
+.nav-plus .ico { width: 18px; height: 18px; }
+
+/* Skupiny (Včera, Dnes…): ztlumené, bez tučného písma a bez čáry. */
+.section, .chats .group-head {
+  color: var(--section); font-size: 13px; font-weight: 400;
+  margin: 18px 20px 6px; padding-top: 0; border-top: none;
+}
+.section-count { color: var(--section); }
+
+/* Hledání s rámečkem jako ve FormATu. */
+.searchwrap { margin: 4px 10px 8px; }
+#chats-search, #search {
+  height: 40px; padding-top: 0; padding-bottom: 0; border-radius: 10px;
+  background: transparent; border: 1px solid var(--border); font-size: 14px;
+}
+#chats-search:focus, #search:focus { border-color: var(--format-prsten); background: transparent; }
+
+.chat-item, body:not(.pokrocile) .chat-item {
+  margin: 0 10px; padding: 0 10px; min-height: 36px; justify-content: center;
+  border: none; border-radius: 10px;
+}
+.chat-item:hover { background: var(--format-hover); }
+.chat-item.aktivni, .chat-item.vybran { background: var(--format-on); }
+.chat-title { font-size: 15px; color: var(--fg-bright); }
+.chat-meta { display: none; }
+
+.footer { border-top: 1px solid var(--border); padding: 10px; }
+.footer-me { padding: 6px 8px; margin: 0; border-radius: 10px; }
+.footer-me:hover { background: var(--format-hover); }
+/* Kolečko s iniciálou: oranžový nádech jako „L“ ve FormATu. */
+html .footer-avatar {
+  width: 32px; height: 32px; font-size: 13px; font-weight: 600;
+  background: color-mix(in srgb, var(--amber) 22%, transparent); color: var(--amber);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 40%, transparent);
+}
+.footer-name { font-size: 14px; }
+
+/* ── hlavní plocha ────────────────────────────────────────────────────────── */
+.welcome-scene { display: none; }
+.welcome-greet { font: 500 26px/1.25 var(--font-sans); color: var(--fg-bright); letter-spacing: -.01em; margin: 0 0 22px; }
+
+/* Pole na psaní: tenký rámeček bez stínu, 12 px zaoblení. */
+.composer.on .composer-box {
+  width: 100%; max-width: 760px; margin: 0 auto;
+  background: transparent; border: 1px solid var(--format-prsten); border-radius: 12px;
+  padding: 12px 14px 8px; box-shadow: none;
+}
+.composer.on .composer-box:focus-within {
+  background: transparent; border-color: color-mix(in srgb, var(--fg-bright) 32%, transparent); box-shadow: none;
+}
+.composer-input { font: 15px/22px var(--font-sans); }
+.composer-chip { font-size: 13px; padding: 4px 8px; border-radius: 8px; color: var(--dim); }
+.composer-chip:hover { background: var(--format-hover); border-color: transparent; color: var(--fg-bright); }
+.composer-chip .val { color: var(--fg-bright); }
+/* Oranžové „Allow all“ vpravo: režim v barvě akcentu. */
+.composer-chip[data-act=mode], .composer-chip[data-act=mode] .val { color: var(--amber); }
+.composer-send { border-radius: 8px; width: 32px; height: 32px; background: var(--card-hover); color: var(--fg-bright); }
+.composer-send:hover { background: var(--amber); color: #000; }
+.composer-mic { width: 32px; height: 32px; border-radius: 8px; }
+
+/* ── konverzace ───────────────────────────────────────────────────────────── */
+.cteni-flow { max-width: 760px; gap: 20px; }
+/* Člověk: jemná bublina vpravo. */
+.cteni-bubble {
+  background: var(--card-hover); border: none; border-radius: 12px;
+  padding: 10px 16px; color: var(--fg-bright); font: 15px/22px var(--font-sans);
+}
+.cteni-img { border-color: var(--border); }
+/* Odpověď: bez bubliny, bezpatkové písmo s vysokým řádkováním jako ve FormATu. */
+.cteni-say {
+  max-width: 100%; padding: 0 4px; background: none; border: none; border-radius: 0;
+  font: 16px/1.85 var(--font-sans); color: var(--fg-bright);
+}
+.cteni-say b, .cteni-say strong { font-weight: 600; }
+.cteni-say code, .cteni-say pre, .cteni-say kbd, .cteni-say samp {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace;
+}
+/* Kód v textu oranžově jako `aurora.html` na screenshotu. */
+.cteni-say code { background: color-mix(in srgb, var(--amber) 10%, transparent); color: var(--amber); border-radius: 4px; padding: 1px 5px; }
+.cteni-say pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; }
+.cteni-say pre code { background: none; color: inherit; padding: 0; }
+.cteni-write { background: var(--bg); border-top: none; }
+.cteni-input {
+  padding: 12px 14px; border: 1px solid var(--format-prsten); border-radius: 12px; background: transparent;
+  font: 15px/22px var(--font-sans); box-shadow: none;
+}
+.cteni-input:focus { border-color: color-mix(in srgb, var(--fg-bright) 32%, transparent); }
+.cteni-send { border-radius: 8px; }
+.cteni-volba { color: var(--fg-bright); border-color: var(--format-prsten); }
+.cteni-volba:hover { background: var(--format-hover); }
+
+/* ── rozložení na počítači ────────────────────────────────────────────────
+   Lišta je nahoře přes celou šířku, vlevo v barvě panelu a vpravo v barvě
+   plochy, takže panel vypadá jako by šel přes celou výšku. Na telefonu
+   (≤ 820 px) zůstává rozložení Aladina. */
+@media (min-width: 821px) {
+  .topbar {
+    height: var(--format-lista); padding: 0 12px 0 14px; border-bottom: none;
+    background: linear-gradient(to right,
+      var(--bg-sidebar) calc(var(--sidebar-w) - 1px),
+      var(--border) calc(var(--sidebar-w) - 1px) var(--sidebar-w),
+      var(--bg) var(--sidebar-w));
+  }
+  .topbar-home { font: 600 19px/1 var(--font-sans); color: var(--fg-bright); }
+  .tabbar {
+    height: 40px; padding: 0 12px; gap: 2px; align-items: center;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    height: 30px; flex: none; min-width: 110px; max-width: 260px; padding: 0 6px 0 10px;
+    border: none; border-radius: 8px; color: var(--dim); font-size: 14px;
+  }
+  .tab:hover { background: var(--format-hover); color: var(--fg-bright); }
+  .tab.active { background: var(--format-on); box-shadow: none; color: var(--fg-bright); font-weight: 500; }
+  .tabplus { height: 30px; border-radius: 8px; flex: none; }
+  .tabplus:hover { background: var(--format-hover); }
+}

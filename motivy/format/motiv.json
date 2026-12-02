@@ -1,0 +1,32 @@
+{
+  "name": "Format",
+  "version": "1.0.0",
+  "description": "Vzhled jako FormAT (open-source náhrada Claude Desktopu): téměř černá plocha, oranžový akcent, panel s ohraničeným hledáním, chat bez bublin bezpatkovým písmem s vysokým řádkováním a pole na psaní s tenkým rámečkem. Ve dne bílá s teplou šedou.",
+  "author": "Aladin (podle FormAT, Apache-2.0)",
+  "nahled": ["#111111", "#17151b", "#f97316", "#f7f7f7"],
+  "barvy": {
+    "dark": {
+      "AMBER": "#f97316", "BG": "#111111", "BG_SIDEBAR": "#141317", "BG_CARD": "#1c1b1f",
+      "FG": "#e4e4e4", "FG_BRIGHT": "#f7f7f7", "DIM": "#a4a4a4", "GREEN": "#4ade80",
+      "RED": "#f87171", "CARD_HOVER": "#222127", "BORDER": "#2a2a2a", "SECTION": "#717072",
+      "CLOUD": "#60a5fa", "FIRMA": "#a78bfa", "CHART": "#f97316", "CHART_CLOUD": "#60a5fa",
+      "TERM_PALETTE": [
+        "#191919", "#f87171", "#4ade80", "#fbbf24", "#60a5fa", "#c084fc",
+        "#5eead4", "#d4d4d4", "#5c5c5c", "#fca5a5", "#86efac", "#fcd34d",
+        "#93c5fd", "#d8b4fe", "#99f6e4", "#f7f7f7"
+      ]
+    },
+    "light": {
+      "AMBER": "#ea580c", "BG": "#ffffff", "BG_SIDEBAR": "#f6f5f7", "BG_CARD": "#ffffff",
+      "FG": "#262626", "FG_BRIGHT": "#111111", "DIM": "#6f6f73", "GREEN": "#16a34a",
+      "RED": "#dc2626", "CARD_HOVER": "#ebeaed", "BORDER": "#e2e1e5", "SECTION": "#85848a",
+      "CLOUD": "#2563eb", "FIRMA": "#7c3aed", "CHART": "#ea580c", "CHART_CLOUD": "#2563eb",
+      "TERM_PALETTE": [
+        "#1a1a1a", "#dc2626", "#16a34a", "#b45309", "#2563eb", "#9333ea",
+        "#0f766e", "#6b6b6b", "#5c5c5c", "#ef4444", "#22c55e", "#d97706",
+        "#3b82f6", "#a855f7", "#14b8a6", "#8f8f8f"
+      ]
+    }
+  },
+  "style": "motiv.css"
+}
