@@ -51,8 +51,8 @@
       "id": "claude",
       "name": "Claude",
       "description": "Vzhled a rozložení jako claude.ai: panel na celou výšku s názvem nahoře, chat bez bublin u odpovědí patkovým písmem, pole na psaní uprostřed a terakotový akcent. Neutrální šedá ve tmě, bílá ve dne.",
-      "author": "Paluba",
-      "version": "1.0.1",
+      "author": "Aladin",
+      "version": "1.0.2",
       "nahled": [
         "#191919",
         "#1f1f1f",
@@ -74,6 +74,48 @@
         "#f7f7f7"
       ],
       "path": "motivy/format"
+    },
+    {
+      "id": "kompaktni",
+      "name": "Kompaktní",
+      "description": "Výchozí barvy, ale hustší rozložení: užší postranní panel, nižší horní lišta, těsnější seznam projektů a chatů a menší zaoblení. Na menší obrazovky a hodně projektů.",
+      "author": "Aladin",
+      "version": "1.0.0",
+      "nahled": [
+        "#0d1117",
+        "#161b22",
+        "#e0843c",
+        "#e6edf3"
+      ],
+      "path": "motivy/kompaktni"
+    },
+    {
+      "id": "namorni",
+      "name": "Námořní",
+      "description": "Tmavě námořnická modř s mosazným akcentem, ve světlém režimu modrobílá paluba. Trochu ostřejší rohy.",
+      "author": "Aladin",
+      "version": "1.0.0",
+      "nahled": [
+        "#0b1a2b",
+        "#132a42",
+        "#d4a24c",
+        "#eef3f8"
+      ],
+      "path": "motivy/namorni"
+    },
+    {
+      "id": "papir",
+      "name": "Papír",
+      "description": "Teplý sépiový papír s cihlovým akcentem a konverzace patkovým písmem, jako v knize. Ve tmě hnědý večerní papír.",
+      "author": "Aladin",
+      "version": "1.0.0",
+      "nahled": [
+        "#f4ecd8",
+        "#fbf6e9",
+        "#b5492b",
+        "#2a2019"
+      ],
+      "path": "motivy/papir"
     }
   ]
 }
